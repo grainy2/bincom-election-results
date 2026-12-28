@@ -1,6 +1,16 @@
 <?php
 
-$env = parse_ini_file(__DIR__ . '/.env');
+$envPath = __DIR__ . '/.env';
+
+if (!file_exists($envPath)) {
+    $envPath = dirname(__DIR__) . '/.env';
+}
+
+if (!file_exists($envPath)) {
+    die('Database configuration file not found.');
+}
+
+$env = parse_ini_file($envPath);
 
 $host = $env['DB_HOST'];
 $dbname = $env['DB_NAME'];

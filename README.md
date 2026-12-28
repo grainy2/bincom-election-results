@@ -1,41 +1,70 @@
 # Election Results Management System
 
-A PHP and MySQL web application developed to manage and display Nigerian election results.
+A PHP and MySQL web application for viewing, aggregating, and recording Nigerian election results.
+
+## Live Demo
+
+https://bincom-results.rf.gd
 
 ## Features
 
-1. **Polling Unit Results:** View announced election results for individual polling units.
-2. **LGA Results:** Calculate total votes per political party across polling units within a selected Local Government Area.
-3. **Register Polling Units:** Add new polling units and record votes for all nine political parties.
+- **Polling Unit Results:** View announced election results for individual polling units.
+- **LGA Aggregation:** Calculate total votes per political party across polling units within a selected Local Government Area.
+- **Polling Unit Registration:** Register new polling units and record votes for all nine political parties.
+- **Empty States:** Display appropriate messages when election results are unavailable.
 
-## Technologies Used
+## Technologies
 
 - PHP
 - MySQL
-- HTML
-- XAMPP
+- HTML5
+- CSS3
 - PDO
-
-## Installation
-
-1. Install and start Apache and MySQL using XAMPP.
-2. Clone this repository into your `htdocs` directory.
-3. Open phpMyAdmin.
-4. Create a database named `bincomphptest`.
-5. Import the provided `bincom_test.sql` database file.
-6. Configure your database connection in `db.php`.
-7. Visit `http://localhost/bincom/` in your browser.
+- XAMPP
 
 ## Project Structure
 
-- `db.php` — Database connection.
-- `index.php` — Main application page.
-- `polling_units.php` — Displays polling units by LGA.
-- `results.php` — Displays individual polling unit results.
-- `lga_results.php` — Calculates aggregated LGA results.
-- `add_polling_unit.php` — New polling unit registration form.
-- `save_polling_unit.php` — Saves polling units and their election results.
-- `locations.php` — Displays polling unit locations.
+| File | Description |
+|---|---|
+| `index.php` | Main dashboard |
+| `db.php` | Database connection |
+| `polling_units.php` | Lists polling units by LGA |
+| `results.php` | Displays individual polling unit results |
+| `lga_results.php` | Calculates aggregated LGA results |
+| `add_polling_unit.php` | Polling unit registration form |
+| `save_polling_unit.php` | Saves polling units and election results |
+| `locations.php` | Displays polling unit locations |
+| `style.css` | Application styling |
+
+## Local Installation
+
+1. Install XAMPP.
+2. Clone this repository into your `htdocs` directory.
+3. Start Apache and MySQL.
+4. Create a MySQL database named `bincomphptest`.
+5. Import the provided assessment database SQL dump.
+6. Create a `.env` file in the project directory.
+
+Add your local database configuration:
+
+```env
+DB_HOST=localhost
+DB_NAME=bincomphptest
+DB_USER=root
+DB_PASS=""
+```
+
+7. Open the application:
+
+`http://localhost/bincom/`
+
+## Environment Configuration
+
+Database credentials are stored in `.env` rather than hardcoded into application files.
+
+The `.env` file is excluded from Git using `.gitignore`.
+
+Never commit database passwords or other sensitive credentials.
 
 ## Author
 

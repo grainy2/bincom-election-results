@@ -17,7 +17,7 @@ $party_mapping = [
     'CDC' => 'CDC',
     'JP' => 'JP',
     'ANPP' => 'ANPP',
-    'LABOUR' => 'LABO',
+    'LABOUR' => 'LABOUR',
     'CPP' => 'CPP'
 ];
 

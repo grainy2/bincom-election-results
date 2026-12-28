@@ -19,9 +19,23 @@ $stmt->execute([$lga_id]);
 
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-if (empty($results)) {
-    echo "No election results found for this LGA.";
-    exit;
+if (!$results) {
+    ?>
+        <div class="page-container">
+            <a href="index.php" class="back-link">← Back to Dashboard</a>
+
+            <div class="empty-state">
+                <div class="empty-icon">📊</div>
+                <h2>No Results Yet</h2>
+                <p>
+                    Election results have not been submitted for this LGA.
+                    Please check back once results are available.
+                </p>
+                <a href="index.php" class="action-button">Return to Dashboard</a>
+            </div>
+        </div>
+    <?php
+exit;
 }
 
 ?>

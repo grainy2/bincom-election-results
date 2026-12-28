@@ -26,19 +26,61 @@ if (empty($results)) {
 
 ?>
 
-<h2>LGA Election Results</h2>
+<!DOCTYPE html>
+<html lang="en">
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Party</th>
-        <th>Total Votes</th>
-    </tr>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGA Election Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <?php foreach ($results as $result): ?>
-        <tr>
-            <td><?= htmlspecialchars($result['party_abbreviation']) ?></td>
-            <td><?= $result['total_votes'] ?></td>
-        </tr>
-    <?php endforeach; ?>
+<body>
 
-</table>
+<div class="page-container">
+
+    <a href="index.php" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-heading">
+        <h1>LGA Election Results</h1>
+        <p>Aggregated election results by political party.</p>
+    </div>
+
+    <div class="table-container">
+
+        <table class="results-table">
+
+            <thead>
+                <tr>
+                    <th>Political Party</th>
+                    <th>Total Votes</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php foreach ($results as $result): ?>
+                    <tr>
+                        <td>
+                            <strong><?= htmlspecialchars($result['party_abbreviation']) ?></strong>
+                        </td>
+
+                        <td>
+                            <?= number_format($result['total_votes']) ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

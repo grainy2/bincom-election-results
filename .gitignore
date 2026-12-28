@@ -1,0 +1,15 @@
+# Dependencies
+/vendor/
+
+# Environment and secrets
+.env
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Database dumps
+*.sql

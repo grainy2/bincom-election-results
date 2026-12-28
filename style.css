@@ -359,3 +359,119 @@ button:hover,
         padding: 25px;
     }
 }
+
+/* Election results */
+
+.result-summary {
+    background: #1d4ed8;
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.result-summary p {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #dbeafe;
+}
+
+.result-summary h2 {
+    font-size: 32px;
+    margin-top: 8px;
+    color: white;
+}
+
+.table-container {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e8ecf3;
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.results-table th,
+.results-table td {
+    padding: 17px 22px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.results-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.results-table td {
+    font-size: 14px;
+}
+
+.results-table tr:last-child td {
+    border-bottom: none;
+}
+
+.results-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    background: #1d4ed8;
+    color: white;
+    border-color: #1d4ed8;
+}
+
+.unit-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 190px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.unit-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.unit-card p {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.unit-card small {
+    font-size: 12px;
+}
+
+.unit-action {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.unit-card:hover .unit-action {
+    color: #1d4ed8;
+}

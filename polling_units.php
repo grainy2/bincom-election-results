@@ -54,23 +54,15 @@ $units = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($units as $unit): ?>
 
                 <a href="results.php?unit_id=<?= $unit['unit_id'] ?>"
-                   class="unit-card">
+                class="unit-card">
 
-                    <span class="unit-label">POLLING UNIT</span>
+                    <div class="unit-card-content">
+                        <h3><?= htmlspecialchars($unit['polling_unit_name']) ?></h3>
+                        <p>Ward: <?= htmlspecialchars($unit['ward_name']) ?></p>
+                        <small><?= htmlspecialchars($unit['lga_name']) ?></small>
+                    </div>
 
-                    <h3>
-                        <?= htmlspecialchars($unit['polling_unit_name']) ?>
-                    </h3>
-
-                    <p>
-                        <?= htmlspecialchars($unit['ward_name']) ?>
-                    </p>
-
-                    <small>
-                        <?= htmlspecialchars($unit['lga_name']) ?>
-                    </small>
-
-                    <span class="unit-arrow">→</span>
+                    <span class="unit-action">View Results →</span>
 
                 </a>
 

@@ -19,43 +19,83 @@ $stmt = $pdo->query("SELECT * FROM party");
 $parties = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<h2>Register New Polling Unit</h2>
+<!DOCTYPE html>
+<html lang="en">
 
-<form method="POST" action="save_polling_unit.php">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Polling Unit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <label>Polling Unit Name:</label><br>
-    <input type="text" name="polling_unit_name" required>
+<body>
 
-    <br><br>
+<div class="page-container">
 
-    <label>Select Ward:</label><br>
-    <select name="ward_uniqueid" required>
-        <?php foreach ($wards as $ward): ?>
-            <option value="<?= $ward['uniqueid'] ?>">
-                <?= htmlspecialchars($ward['ward_name'] . ' - ' . $ward['lga_name']) ?>
-            </option>
-        <?php endforeach; ?>
-    </select>
+    <a href="index.php" class="back-link">
+        ← Back to Dashboard
+    </a>
 
-    <br><br>
+    <div class="page-heading">
+        <h1>Register New Polling Unit</h1>
+        <p>Add a polling unit and enter its election results.</p>
+    </div>
 
-    <h3>Enter Party Votes</h3>
+    <div class="form-card">
 
-    <?php foreach ($parties as $party): ?>
-        <label>
-            <?= htmlspecialchars($party['partyname']) ?>:
-        </label>
+        <form method="POST" action="save_polling_unit.php">
 
-        <input
-            type="number"
-            name="votes[<?= htmlspecialchars($party['partyid']) ?>]"
-            min="0"
-            required
-        >
+            <div class="form-group">
+                <label>Polling Unit Name</label>
+                <input type="text" name="polling_unit_name" required>
+            </div>
 
-        <br><br>
-    <?php endforeach; ?>
+            <div class="form-group">
+                <label>Select Ward</label>
 
-    <button type="submit">Save Polling Unit</button>
+                <select name="ward_uniqueid" required>
+                    <option value="">Choose a ward</option>
 
-</form>
+                    <?php foreach ($wards as $ward): ?>
+                        <option value="<?= $ward['uniqueid'] ?>">
+                            <?= htmlspecialchars($ward['ward_name'] . ' - ' . $ward['lga_name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+
+                </select>
+            </div>
+
+            <h3 class="form-section-title">Enter Party Votes</h3>
+
+            <div class="party-grid">
+
+                <?php foreach ($parties as $party): ?>
+
+                    <div class="form-group">
+                        <label>
+                            <?= htmlspecialchars($party['partyname']) ?>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="votes[<?= htmlspecialchars($party['partyid']) ?>]"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+            <button type="submit">Save Polling Unit</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

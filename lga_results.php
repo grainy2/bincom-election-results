@@ -18,26 +18,6 @@ $stmt = $pdo->prepare("
 $stmt->execute([$lga_id]);
 
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-if (!$results) {
-    ?>
-        <div class="page-container">
-            <a href="index.php" class="back-link">← Back to Dashboard</a>
-
-            <div class="empty-state">
-                <div class="empty-icon">📊</div>
-                <h2>No Results Yet</h2>
-                <p>
-                    Election results have not been submitted for this LGA.
-                    Please check back once results are available.
-                </p>
-                <a href="index.php" class="action-button">Return to Dashboard</a>
-            </div>
-        </div>
-    <?php
-exit;
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -58,41 +38,55 @@ exit;
         ← Back to Dashboard
     </a>
 
-    <div class="page-heading">
-        <h1>LGA Election Results</h1>
-        <p>Aggregated election results by political party.</p>
-    </div>
+    <?php if (!$results): ?>
 
-    <div class="table-container">
+        <div class="empty-state">
+            <h2>No Results Yet</h2>
+            <p>
+                Election results have not been submitted for this LGA.
+                Please check back once results are available.
+            </p>
+        </div>
 
-        <table class="results-table">
+    <?php else: ?>
 
-            <thead>
-                <tr>
-                    <th>Political Party</th>
-                    <th>Total Votes</th>
-                </tr>
-            </thead>
+        <div class="page-heading">
+            <h1>LGA Election Results</h1>
+            <p>Aggregated election results by political party.</p>
+        </div>
 
-            <tbody>
+        <div class="table-container">
 
-                <?php foreach ($results as $result): ?>
+            <table class="results-table">
+
+                <thead>
                     <tr>
-                        <td>
-                            <strong><?= htmlspecialchars($result['party_abbreviation']) ?></strong>
-                        </td>
-
-                        <td>
-                            <?= number_format($result['total_votes']) ?>
-                        </td>
+                        <th>Political Party</th>
+                        <th>Total Votes</th>
                     </tr>
-                <?php endforeach; ?>
+                </thead>
 
-            </tbody>
+                <tbody>
 
-        </table>
+                    <?php foreach ($results as $result): ?>
+                        <tr>
+                            <td>
+                                <strong><?= htmlspecialchars($result['party_abbreviation']) ?></strong>
+                            </td>
 
-    </div>
+                            <td>
+                                <?= number_format($result['total_votes']) ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    <?php endif; ?>
 
 </div>
 
